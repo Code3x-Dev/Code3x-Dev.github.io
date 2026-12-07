@@ -1,16 +1,16 @@
 <div class="converter-card">
-    <h2>Measurement Converter</h2>
+    <div class="converter-controls">
+        <input
+            type="number"
+            id="appCm"
+            placeholder="CM"
+            step="0.01"
+        >
 
-    <input
-        type="number"
-        id="appCm"
-        placeholder="Enter measurement in app CM"
-        step="0.01"
-    >
+        <button id="convertBtn">
+            Convert
+        </button>
 
-    <button id="convertBtn">
-        Convert to Real-World CM
-    </button>
-
-    <p id="result">Result will appear here</p>
+        <span id="result"></span>
+    </div>
 </div>
