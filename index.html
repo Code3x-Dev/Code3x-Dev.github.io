@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth's Layers Project</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #eee3d3, transparent 45%),
+        #f7f4ee;
+    font-family: Arial, sans-serif;
+    color: #30291f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: min(650px, 100%);
+    text-align: center;
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #53351f, #754a27, #96683e);
+    color: white;
+    padding: 55px 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(65, 42, 22, .16);
+}
+
+.header::after {
+    content: "🌎";
+    position: absolute;
+    font-size: 150px;
+    opacity: .10;
+    right: -15px;
+    bottom: -45px;
+    transform: rotate(-15deg);
+}
+
+.header h1 {
+    font-size: clamp(32px, 6vw, 44px);
+    margin: 0;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* CREDITS */
+
+.credits {
+    margin: 28px 0;
+    line-height: 1.9;
+    color: #817363;
+    font-size: 14px;
+}
+
+.credits strong {
+    color: #754a27;
+    font-size: 17px;
+}
+
+/* SECTIONS */
+
+.section {
+    background: rgba(255, 253, 249, .95);
+    padding: 27px;
+    border-radius: 16px;
+    border: 1px solid #e5d8c7;
+    margin-top: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.045);
+    transition: .25s;
+}
+
+.section:hover {
+    box-shadow: 0 9px 25px rgba(0,0,0,.07);
+}
+
+.section h2 {
+    color: #754a27;
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+/* MAIN BUTTON */
+
+.main-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #754a27, #92643b);
+    color: white;
+    padding: 16px 34px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    transition: all .25s ease;
+    box-shadow: 0 5px 14px rgba(117, 74, 39, .2);
+}
+
+.main-button:hover {
+    background: linear-gradient(135deg, #92643b, #ae8053);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(117, 74, 39, .25);
+}
+
+/* PROFILE LINKS */
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.links a {
+    display: block;
+    padding: 15px;
+    background: #f8f4ed;
+    border-radius: 9px;
+    color: #754a27;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid #e5d8c7;
+    transition: all .2s ease;
+}
+
+.links a:hover {
+    background: #eee2d1;
+    border-color: #cdb99f;
+    transform: translateX(4px);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #958777;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    .header {
+        padding: 42px 18px;
+    }
+
+    .section {
+        padding: 22px 18px;
+    }
+
+    .main-button {
+        padding: 15px 25px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Earth's Layers</h1>
+    </div>
+
+    <div class="credits">
+        Made by <strong>Evan Walters</strong><br>
+        2026–2027 School Year<br>
+        Mrs. Arndt's Class
+    </div>
+    
+        <a href="earth.html" class="main-button">
+            Click to Use →
+        </a>
+    </div>
+
+<!--    <div class="section">
+        <h2>My Profiles</h2>
+
+        <div class="links">
+
+            Replace these example links with your own
+
+            <a href="https://github.com/Code3x-Dev/" target="_blank">
+                GitHub Page
+            </a>
+
+            <a href="https://discord.com/users/1363274757595725866" target="_blank">
+                Discord
+            </a>
+
+              Add more links here -->
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
