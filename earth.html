@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth's Layers</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 105vh;
+    background: #000000;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36.75px 15.75px;
+    color: #fff;
+}
+
+h1 {
+    font-size: 33.6px;
+    font-weight: 600;
+    margin: 10.5px 0 36.75px;
+    letter-spacing: 1.05px;
+}
+
+.diagram {
+    width: min(89.25vw, 462px);
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.layer {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.1px solid rgba(0, 0, 0, 0.25);
+}
+
+/* Crust */
+.crust {
+    width: 100%;
+    height: 100%;
+    background: #b77b43;
+    border: 10.5px double #754a27;
+}
+
+/* Mantle */
+.mantle {
+    width: 82%;
+    height: 82%;
+    background: #e69a52;
+}
+
+/* Outer Core */
+.outer-core {
+    width: 52%;
+    height: 52%;
+    background: #e8c45c;
+}
+
+/* Inner Core */
+.inner-core {
+    width: 24%;
+    height: 24%;
+    background: #f4e49a;
+    border: 2.1px solid #aa8739;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14.7px 25.2px;
+    margin-top: 31.5px;
+    max-width: 472.5px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8.4px;
+    font-size: 15.75px;
+}
+
+.color {
+    width: 17.85px;
+    height: 17.85px;
+    border-radius: 50%;
+    border: 1.05px solid rgba(0,0,0,.3);
+}
+
+/* Layer dots */
+.layer::after {
+    content: "";
+    position: absolute;
+    width: 7.3px;
+    height: 7.3px;
+    background: #754a27;
+    border-radius: 50%;
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
+    z-index: 5;
+}
+
+/* Extra crust dot */
+.crust::before {
+    content: "";
+    position: absolute;
+    width: 8.3px;
+    height: 8.3px;
+    background: #754a27;
+    border-radius: 50%;
+    top: 50%;
+    right: -8.4px;
+    transform: translate(50%, -50%);
+    z-index: 6;
+}
+
+.main-button {
+    /* MANUAL POSITION CONTROLS */
+    --move-x: 0px;  /* Negative = left, Positive = right */
+    --move-y: 15px;  /* Negative = up, Positive = down */
+
+    position: relative;
+    left: var(--move-x);
+    top: var(--move-y);
+
+    /* BUTTON DESIGN */
+    display: inline-block;
+    background: linear-gradient(135deg, #754a27, #92643b);
+    color: white;
+    padding: 16px 34px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+    box-shadow: 0 5px 14px rgba(117, 74, 39, .2);
+}
+
+.main-button:hover {
+    background: linear-gradient(135deg, #92643b, #ae8053);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(117, 74, 39, .25);
+}
+
+
+    .crust-color { background: #b77b43; }
+    .mantle-color { background: #e69a52; }
+    .outer-color { background: #e8c45c; }
+    .inner-color { background: #f4e49a; }
+
+</style>
+</head>
+
+<body>
+
+    <h1>Earth's Layers</h1>
+
+    <!-- Ruler gets loaded here -->
+    <div id="ruler-container"></div>
+
+    <!-- Earth diagram -->
+    <div class="diagram">
+        <div class="layer crust"></div>
+        <div class="layer mantle"></div>
+        <div class="layer outer-core"></div>
+        <div class="layer inner-core"></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-item">
+            <span class="color crust-color"></span>
+            Crust
+        </div>
+
+        <div class="legend-item">
+            <span class="color mantle-color"></span>
+            Mantle
+        </div>
+
+        <div class="legend-item">
+            <span class="color outer-color"></span>
+            Outer Core
+        </div>
+
+        <div class="legend-item">
+            <span class="color inner-color"></span>
+            Inner Core
+        </div>
+    </div>
+    
+    </div>
+    
+    <a href="index.html" class="main-button">
+            Click to Leave →
+    </a>
+    </div>
+
+<script>
+    // Load the separate ruler file
+    fetch("ruler.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Ruler file could not be found.");
+            }
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById("ruler-container").innerHTML = html;
+            initializeRuler();
+        })
+        .catch(error => {
+            console.error("Ruler loading error:", error);
+        });
+
+    // Initialize ruler
+    function initializeRuler() {
+        const ruler = document.getElementById("ruler");
+        const markings = document.getElementById("markings");
+
+        if (!ruler || !markings) return;
+
+        const CM = 37.8;
+        const TOTAL_CM = 10;
+
+        // Generate measurement lines
+        for (let i = 0; i <= TOTAL_CM * 10; i++) {
+            const mark = document.createElement("div");
+
+            mark.classList.add("mark");
+            mark.style.left = `${i * CM / 10}px`;
+
+            if (i % 10 === 0) {
+                mark.classList.add("cm");
+
+                const number = document.createElement("span");
+                number.classList.add("number");
+                number.textContent = i / 10;
+                number.style.left = `${i * CM / 10}px`;
+
+                if (i === 0) {
+                    number.classList.add("zero");
+                }
+
+                markings.appendChild(number);
+
+            } else if (i % 5 === 0) {
+                mark.classList.add("half");
+            } else {
+                mark.classList.add("small");
+            }
+
+            markings.appendChild(mark);
+        }
+
+        // Dragging
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        ruler.addEventListener("pointerdown", e => {
+            dragging = true;
+
+            const rect = ruler.getBoundingClientRect();
+
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+
+            ruler.setPointerCapture(e.pointerId);
+        });
+
+        ruler.addEventListener("pointermove", e => {
+            if (!dragging) return;
+
+            ruler.style.left = `${e.clientX - offsetX}px`;
+            ruler.style.top = `${e.clientY - offsetY}px`;
+        });
+
+        ruler.addEventListener("pointerup", () => {
+            dragging = false;
+        });
+
+        ruler.addEventListener("pointercancel", () => {
+            dragging = false;
+        });
+    }
+    
+</script>
+
+</body>
+</html>
