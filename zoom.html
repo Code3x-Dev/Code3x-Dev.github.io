@@ -1,0 +1,119 @@
+<div class="zoom-widget">
+    <h3>Page Zoom</h3>
+
+    <div class="zoom-controls">
+        <button id="zoomOut">−</button>
+
+        <input
+            type="number"
+            id="zoomInput"
+            value="100"
+            min="25"
+            max="300"
+        >
+
+        <button id="zoomIn">+</button>
+    </div>
+</div>
+
+<style>
+.zoom-widget {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+
+    background: black;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+
+    font-family: Arial, sans-serif;
+    z-index: 9999;
+}
+
+.zoom-widget h3 {
+    margin: 0 0 5px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.zoom-controls {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.zoom-controls button {
+    width: 28px;
+    height: 28px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.zoom-controls button:hover {
+    background: #1d4ed8;
+}
+
+.zoom-controls input {
+    width: 50px;
+    height: 28px;
+
+    text-align: center;
+    font-size: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.zoom-widget span {
+    font-size: 12px;
+    margin-left: 4px;
+}
+</style>
+
+<script>
+(function(){
+
+    let zoom = 100;
+
+    const zoomIn = document.getElementById("zoomIn");
+    const zoomOut = document.getElementById("zoomOut");
+    const zoomInput = document.getElementById("zoomInput");
+
+    function applyZoom() {
+        document.body.style.zoom = zoom + "%";
+        zoomInput.value = zoom;
+    }
+
+    zoomIn.addEventListener("click", () => {
+        zoom = Math.min(300, zoom + 10);
+        applyZoom();
+    });
+
+    zoomOut.addEventListener("click", () => {
+        zoom = Math.max(25, zoom - 10);
+        applyZoom();
+    });
+
+    zoomInput.addEventListener("change", () => {
+        const value = parseInt(zoomInput.value);
+
+        if (!isNaN(value)) {
+            zoom = Math.min(300, Math.max(25, value));
+            applyZoom();
+        }
+    });
+
+    applyZoom();
+
+})();
+</script>
