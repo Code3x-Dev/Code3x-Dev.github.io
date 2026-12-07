@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="Code3x-Dev.png">
 <title>Earth's Layers</title>
 
 <style>
@@ -229,7 +228,8 @@ h1 {
     font-weight: bold;
     color: #111827;
     min-height: 24px;
-}    
+}
+
 
 </style>
 </head>
@@ -280,6 +280,7 @@ h1 {
     </div>
     
     <div id="toolContainer"></div>
+    <div id="zoomContainer"></div>
 
 <script>
     // Load the separate ruler file
@@ -394,6 +395,30 @@ h1 {
                 `${value} cm in-app = ${(value * conversionFactor).toFixed(2)} cm IRL`;
         });
     });
+    
+fetch("zoom.html")
+    .then(response => response.text())
+    .then(html => {
+        const container = document.getElementById("zoomContainer");
+        container.innerHTML = html;
+
+        // Execute scripts from fetched file
+        container.querySelectorAll("script").forEach(oldScript => {
+            const newScript = document.createElement("script");
+
+            if (oldScript.src) {
+                newScript.src = oldScript.src;
+            } else {
+                newScript.textContent = oldScript.textContent;
+            }
+
+            document.body.appendChild(newScript);
+        });
+    })
+    .catch(error => {
+        console.error("Failed to load zoom widget:", error);
+    });
+
 </script>
 
 </body>
